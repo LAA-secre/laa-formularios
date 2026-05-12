@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Postulación Partners — Latin Aenea Advisors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #0a0a0a;
+      color: #e8e4dc;
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .page-container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* ── NAV ── */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 0 2.5rem;
+      border-bottom: 1px solid #1e1e1e;
+      margin-bottom: 3rem;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark {
+      width: 38px;
+      height: 38px;
+      border: 1px solid #b8953a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      color: #e8e4dc;
+      font-weight: 400;
+      line-height: 1.3;
+    }
+
+    .nav-logo-sub {
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #b8953a;
+      display: block;
+    }
+
+    .nav-back {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #5a5854;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-back:hover { color: #b8953a; }
+
+    /* ── HEADER ── */
+    .form-header {
+      margin-bottom: 3rem;
+    }
+
+    .form-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #b8953a;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 400;
+      color: #f0ece2;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: 0.01em;
+    }
+
+    .form-desc {
+      font-size: 14px;
+      color: #7a7872;
+      line-height: 1.75;
+      max-width: 620px;
+      font-weight: 300;
+    }
+
+    /* ── FORM CARD ── */
+    .form-card {
+      background: #0e0e0e;
+      border: 1px solid #1e1e1e;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    /* ── SECTIONS ── */
+    .form-section {
+      padding: 2.25rem 2.5rem;
+      border-bottom: 1px solid #181818;
+    }
+
+    .form-section:last-of-type { border-bottom: none; }
+
+    .section-label {
+      font-size: 9.5px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #b8953a;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #1e1e1e;
+    }
+
+    /* ── GRIDS ── */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 22px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px 22px;
+    }
+
+    .col-full { grid-column: 1 / -1; }
+
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .col-full { grid-column: 1; }
+      .form-section { padding: 1.75rem 1.5rem; }
+    }
+
+    /* ── FIELDS ── */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field-label {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #5e5c58;
+      font-weight: 400;
+    }
+
+    .req { color: #b8953a; margin-left: 2px; }
+
+    .field-hint {
+      font-size: 11px;
+      color: #3e3c38;
+      line-height: 1.5;
+    }
+
+    /* ── INPUTS ── */
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="number"],
+    select,
+    textarea {
+      background: #141414;
+      border: 1px solid #252525;
+      border-radius: 4px;
+      color: #e8e4dc;
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: 13.5px;
+      padding: 11px 14px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      width: 100%;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input::placeholder { color: #333130; }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #b8953a;
+      background: #171717;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%23b8953a' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    select option { background: #1a1a1a; color: #e8e4dc; }
+
+    textarea {
+      resize: vertical;
+      min-height: 96px;
+      line-height: 1.65;
+    }
+
+    /* ── RADIO ── */
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .radio-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      padding: 9px 15px;
+      border: 1px solid #222;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #8a8880;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+      user-select: none;
+    }
+
+    .radio-item:hover { border-color: #3a3a38; color: #c0bdb8; }
+
+    .radio-item.active {
+      border-color: #b8953a;
+      color: #e8e4dc;
+      background: #17140c;
+    }
+
+    .radio-item input[type="radio"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border: 1px solid #3a3a38;
+      border-radius: 50%;
+      background: #0e0e0e;
+      cursor: pointer;
+      flex-shrink: 0;
+      position: relative;
+      transition: border-color 0.15s;
+    }
+
+    .radio-item input[type="radio"]:checked {
+      border-color: #b8953a;
+    }
+
+    .radio-item input[type="radio"]:checked::after {
+      content: '';
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: #b8953a;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* ── CHECKBOXES ── */
+    .check-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 12px;
+    }
+
+    @media (max-width: 520px) {
+      .check-group { grid-template-columns: 1fr; }
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      padding: 9px 13px;
+      border: 1px solid #1e1e1e;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #8a8880;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+      user-select: none;
+    }
+
+    .check-item:hover { border-color: #3a3a38; color: #c0bdb8; background: #141414; }
+
+    .check-item.active {
+      border-color: #b8953a26;
+      color: #d8d4cc;
+      background: #13110a;
+    }
+
+    .check-item input[type="checkbox"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border: 1px solid #3a3a38;
+      border-radius: 3px;
+      background: #0e0e0e;
+      cursor: pointer;
+      flex-shrink: 0;
+      position: relative;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .check-item input[type="checkbox"]:checked {
+      background: #b8953a;
+      border-color: #b8953a;
+    }
+
+    .check-item input[type="checkbox"]:checked::after {
+      content: '';
+      position: absolute;
+      left: 3px;
+      top: 1px;
+      width: 5px;
+      height: 8px;
+      border: 1.5px solid #0e0e0e;
+      border-top: none;
+      border-left: none;
+      transform: rotate(45deg);
+    }
+
+    /* ── CONDITIONAL ── */
+    .conditional {
+      display: none;
+      margin-top: 16px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .conditional.visible { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── FOOTER ── */
+    .form-footer {
+      background: #0a0a0a;
+      border-top: 1px solid #1a1a1a;
+      padding: 1.75rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-note {
+      font-size: 11.5px;
+      color: #3e3c38;
+      line-height: 1.65;
+      max-width: 400px;
+    }
+
+    .footer-note a {
+      color: #6a6560;
+      text-decoration: none;
+      border-bottom: 1px solid #3a3836;
+    }
+
+    .btn-submit {
+      background: #b8953a;
+      color: #080808;
+      border: none;
+      padding: 13px 34px;
+      font-family: 'Lato', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: background 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    .btn-submit:hover { background: #caaa4e; }
+    .btn-submit:active { transform: scale(0.98); }
+
+    /* ── SUCCESS ── */
+    .success-view {
+      display: none;
+      text-align: center;
+      padding: 5rem 2.5rem;
+    }
+
+    .success-icon {
+      width: 60px;
+      height: 60px;
+      border: 1px solid #b8953a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.75rem;
+    }
+
+    .success-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 400;
+      color: #f0ece2;
+      margin-bottom: 14px;
+    }
+
+    .success-text {
+      font-size: 14px;
+      color: #6a6560;
+      line-height: 1.75;
+      max-width: 420px;
+      margin: 0 auto 2rem;
+    }
+
+    .success-email {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #b8953a;
+    }
+
+    /* ── VALIDATION ── */
+    input.error, select.error, textarea.error {
+      border-color: #7a2020 !important;
+    }
+
+    .error-msg {
+      font-size: 11px;
+      color: #c04040;
+      display: none;
+    }
+
+    .error-msg.visible { display: block; }
+
+    /* ── PROGRESS ── */
+    .progress-bar {
+      height: 2px;
+      background: #1a1a1a;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #b8953a;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-container">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="https://www.aeneaadvisors.com" class="nav-logo" target="_blank" rel="noopener">
+      <div class="nav-logo-mark">
+        <svg width="20" height="20" viewBox="0 0 22 22" fill="none">
+          <path d="M11 3L19 18H3L11 3Z" stroke="#b8953a" stroke-width="1.2" fill="none"/>
+          <path d="M11 8L15.5 16H6.5L11 8Z" fill="#b8953a" opacity="0.3"/>
+        </svg>
+      </div>
+      <div>
+        <span class="nav-logo-name">Latin Aenea Advisors</span>
+        <span class="nav-logo-sub">aeneaadvisors.com</span>
+      </div>
+    </a>
+    <a href="https://www.aeneaadvisors.com" class="nav-back" target="_blank" rel="noopener">← Volver al sitio</a>
+  </nav>
+
+  <!-- HEADER -->
+  <div class="form-header">
+    <div class="form-eyebrow">Red de Colaboradores — Formulario de postulación</div>
+    <h1 class="form-title">Postulación como<br>Firma Partner de LAA</h1>
+    <p class="form-desc">Invitamos a estudios contables, jurídicos, de ingeniería y otras disciplinas especializadas a integrarse a la red de partners de Latin Aenea Advisors para el desarrollo conjunto de proyectos de infraestructura, energía e inversión en Argentina y Latinoamérica.</p>
+  </div>
+
+  <!-- FORM CARD -->
+  <div class="form-card" id="formCard">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+    <form id="mainForm" novalidate>
+
+      <!-- I. IDENTIFICACIÓN -->
+      <div class="form-section">
+        <div class="section-label">I — Identificación del estudio</div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label">Razón social <span class="req">*</span></label>
+            <input type="text" name="razon_social" placeholder="Nombre legal completo" required>
+            <span class="error-msg">Este campo es obligatorio.</span>
+          </div>
+          <div class="field">
+            <label class="field-label">Nombre comercial / de fantasía</label>
+            <input type="text" name="nombre_fantasia" placeholder="Si difiere de la razón social">
+          </div>
+          <div class="field">
+            <label class="field-label">CUIT <span class="req">*</span></label>
+            <input type="text" name="cuit" id="cuitInput" placeholder="XX-XXXXXXXX-X" maxlength="13" required>
+            <span class="field-hint">Se formatea automáticamente</span>
+            <span class="error-msg">Ingrese un CUIT válido.</span>
+          </div>
+          <div class="field">
+            <label class="field-label">Forma societaria <span class="req">*</span></label>
+            <select name="forma_societaria" required>
+              <option value="">Seleccionar...</option>
+              <option>Sociedad Anónima (S.A.)</option>
+              <option>Sociedad de Responsabilidad Limitada (S.R.L.)</option>
+              <option>Sociedad por Acciones Simplificada (S.A.S.)</option>
+              <option>Sociedad Civil</option>
+              <option>Unipersonal / Monotributista</option>
+              <option>Asociación profesional</option>
+              <option>Otra</option>
+            </select>
+            <span class="error-msg">Seleccione una opción.</span>
+          </div>
+          <div class="field">
+            <label class="field-label">Provincia principal <span class="req">*</span></label>
+            <select name="provincia" required>
+              <option value="">Seleccionar...</option>
+              <option>Buenos Aires</option>
+              <option>Ciudad Autónoma de Buenos Aires</option>
+              <option>Catamarca</option>
+              <option>Chaco</option>
+              <option>Chubut</option>
+              <option>Córdoba</option>
+              <option>Corrientes</option>
+              <option>Entre Ríos</option>
+              <option>Formosa</option>
+              <option>Jujuy</option>
+              <option>La Pampa</option>
+              <option>La Rioja</option>
+              <option>Mendoza</option>
+              <option>Misiones</option>
+              <option>Neuquén</option>
+              <option>Río Negro</option>
+              <option>Salta</option>
+              <option>San Juan</option>
+              <option>San Luis</option>
+              <option>Santa Cruz</option>
+              <option>Santa Fe</option>
+              <option>Santiago del Estero</option>
+              <option>Tierra del Fuego</option>
+              <option>Tucumán</option>
+            </select>
+            <span class="error-msg">Seleccione una provincia.</span>
+          </div>
+          <div class="field">
+            <label class="field-label">Otras provincias con presencia</label>
+            <input type="text" name="otras_provincias" placeholder="Ej: Córdoba, Mendoza, Neuquén">
+          </div>
+          <div class="field">
+            <label class="field-label">Año de fundación <span class="req">*</span></label>
+            <input type="number" name="anio_fundacion" placeholder="Ej: 2005" min="1900" max="2025" required>
+            <span class="error-msg">Ingrese un año válido.</span>
+          </div>
+          <div class="field">
+            <label class="field-label">Sitio web</label>
+            <input type="url" name="sitio_web" placeholder="https://www.estudio.com">
+          </div>
+        </div>
+      </div>
+
+      <!-- II. DISCIPLINAS -->
+      <div class="form-section">
+        <div class="section-label">II — Tipo de estudio y disciplinas</div>
+        <div class="field">
+          <label class="field-label">Disciplina principal <span class="req">*</span></label>
+          <div class="radio-group" id="disciplinaGroup">
+            <label class="radio-item"><input type="radio" name="disciplina" value="contable"> Contable / Auditoría</label>
+            <label class="radio-item"><input type="radio" name="disciplina" value="legal"> Jurídico / Legal</label>
+            <label class="radio-item"><input type="radio" name="disciplina" value="ingenieria"> Ingeniería</label>
+            <label class="radio-item"><input type="radio" name="disciplina" value="financiero"> Financiero / Estructuración</label>
+            <label class="radio-item"><input type="radio" name="disciplina" value="ambiental"> Ambiental / HSE</label>
+            <label class="radio-item"><input type="radio" name="disciplina" value="multidisciplinario"> Multidisciplinario</label>
+            <label class="radio-item"><input type="radio" name="disciplina" value="otro"> Otro</label>
+          </div>
+          <span class="error-msg" id="disciplinaError">Seleccione una disciplina.</span>
+        </div>
+        <div style="margin-top: 18px;" class="field">
+          <label class="field-label">Otras disciplinas o servicios complementarios</label>
+          <input type="text" name="otras_disciplinas" placeholder="Ej: Due diligence, valuaciones, permitting, compliance...">
+        </div>
+      </div>
+
+      <!-- III. ESTRUCTURA -->
+      <div class="form-section">
+        <div class="section-label">III — Estructura y capacidad operativa</div>
+        <div class="grid-3">
+          <div class="field">
+            <label class="field-label">N° de socios / directores <span class="req">*</span></label>
+            <input type="number" name="socios" placeholder="Ej: 4" min="1" required>
+            <span class="error-msg">Campo obligatorio.</span>
+          </div>
+          <div class="field">
+            <label class="field-label">N° total de profesionales</label>
+            <input type="number" name="profesionales" placeholder="Ej: 18" min="1">
+          </div>
+          <div class="field">
+            <label class="field-label">Antigüedad en el rubro (años) <span class="req">*</span></label>
+            <input type="number" name="antiguedad" placeholder="Ej: 12" min="0" required>
+            <span class="error-msg">Campo obligatorio.</span>
+          </div>
+          <div class="field">
+            <label class="field-label">Clientes activos (aprox.)</label>
+            <select name="clientes_activos">
+              <option value="">Seleccionar rango...</option>
+              <option>Menos de 10</option>
+              <option>10 – 30</option>
+              <option>31 – 60</option>
+              <option>61 – 100</option>
+              <option>Más de 100</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label">Presencia internacional</label>
+            <select name="presencia_internacional">
+              <option value="">Seleccionar...</option>
+              <option>Solo Argentina</option>
+              <option>Argentina + 1 país</option>
+              <option>Argentina + 2 a 4 países</option>
+              <option>Argentina + 5 o más países</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label">Certificaciones / membresías relevantes</label>
+            <input type="text" name="certificaciones" placeholder="Ej: ISO, FACPCE, colegios...">
+          </div>
+        </div>
+      </div>
+
+      <!-- IV. SECTORES -->
+      <div class="form-section">
+        <div class="section-label">IV — Sectores de especialización</div>
+        <div class="field">
+          <label class="field-label">Sectores con mayor expertise <span class="req">*</span></label>
+          <div class="check-group" id="sectoresGroup">
+            <label class="check-item"><input type="checkbox" name="sector" value="energia"> Energía (O&G, renovables, utilities)</label>
+            <label class="check-item"><input type="checkbox" name="sector" value="infraestructura"> Infraestructura (vial, portuaria, edilicia)</label>
+            <label class="check-item"><input type="checkbox" name="sector" value="mineria"> Minería y metales estratégicos</label>
+            <label class="check-item"><input type="checkbox" name="sector" value="telecom"> Telecomunicaciones y datos</label>
+            <label class="check-item"><input type="checkbox" name="sector" value="agroindustria"> Agroindustria y alimentos</label>
+            <label class="check-item"><input type="checkbox" name="sector" value="biotech"> Biotecnología y salud</label>
+            <label class="check-item"><input type="checkbox" name="sector" value="realestate"> Real estate y desarrollo urbano</label>
+            <label class="check-item"><input type="checkbox" name="sector" value="finanzas"> Finanzas y mercado de capitales</label>
+            <label class="check-item"><input type="checkbox" name="sector" value="publico"> Sector público / PPP</label>
+            <label class="check-item"><input type="checkbox" name="sector" value="tecnologia"> Tecnología e industria digital</label>
+            <label class="check-item"><input type="checkbox" name="sector" value="transporte"> Transporte y logística</label>
+            <label class="check-item"><input type="checkbox" name="sector" value="otro_sector"> Otro</label>
+          </div>
+          <span class="error-msg" id="sectoresError">Seleccione al menos un sector.</span>
+        </div>
+      </div>
+
+      <!-- V. CAPEX -->
+      <div class="form-section">
+        <div class="section-label">V — Proyectos con CAPEX significativo</div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label">¿Tiene clientes con proyectos de CAPEX ≥ US$ 1 millón? <span class="req">*</span></label>
+            <select name="capex_pregunta" id="capexSelect" required>
+              <option value="">Seleccionar...</option>
+              <option value="si_actual">Sí, en cartera activa</option>
+              <option value="si_pasado">Sí, en los últimos 3 años</option>
+              <option value="no">No por el momento</option>
+            </select>
+            <span class="error-msg">Seleccione una opción.</span>
+          </div>
+        </div>
+
+        <div class="conditional" id="capexExtra">
+          <div class="grid-2" style="margin-top: 0;">
+            <div class="field">
+              <label class="field-label">Cantidad aproximada de esos clientes</label>
+              <select name="capex_cantidad">
+                <option value="">Seleccionar rango...</option>
+                <option>1</option>
+                <option>2 – 3</option>
+                <option>4 – 7</option>
+                <option>8 o más</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label">Sectores predominantes de esos proyectos</label>
+              <input type="text" name="capex_sectores" placeholder="Ej: Energía, infraestructura vial...">
+            </div>
+            <div class="field col-full">
+              <label class="field-label">Descripción breve de proyectos relevantes</label>
+              <textarea name="capex_descripcion" placeholder="Sector, tipo de proyecto, monto aproximado de CAPEX, rol del estudio en la operación. No incluya datos confidenciales."></textarea>
+              <span class="field-hint">No incluya datos confidenciales de sus clientes.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VI. CONTACTO -->
+      <div class="form-section">
+        <div class="section-label">VI — Contacto y referente principal</div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label">Nombre y apellido <span class="req">*</span></label>
+            <input type="text" name="contacto_nombre" placeholder="Nombre completo" required>
+            <span class="error-msg">Este campo es obligatorio.</span>
+          </div>
+          <div class="field">
+            <label class="field-label">Cargo en el estudio <span class="req">*</span></label>
+            <input type="text" name="contacto_cargo" placeholder="Ej: Socio Director, Gerente" required>
+            <span class="error-msg">Este campo es obligatorio.</span>
+          </div>
+          <div class="field">
+            <label class="field-label">Correo electrónico <span class="req">*</span></label>
+            <input type="email" name="contacto_email" placeholder="nombre@estudio.com" required>
+            <span class="error-msg">Ingrese un email válido.</span>
+          </div>
+          <div class="field">
+            <label class="field-label">Teléfono / WhatsApp <span class="req">*</span></label>
+            <input type="tel" name="contacto_telefono" placeholder="+54 9 11 XXXX XXXX" required>
+            <span class="error-msg">Este campo es obligatorio.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- VII. MOTIVACIÓN -->
+      <div class="form-section">
+        <div class="section-label">VII — Motivación y expectativas</div>
+        <div style="display: flex; flex-direction: column; gap: 18px;">
+          <div class="field">
+            <label class="field-label">¿Por qué desea ser partner de LAA?</label>
+            <textarea name="motivacion" placeholder="Describa su interés en colaborar con Latin Aenea Advisors y el tipo de proyectos en los que esperaría participar..." style="min-height: 110px;"></textarea>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label">¿Cómo nos conoció?</label>
+              <select name="como_nos_conocio">
+                <option value="">Seleccionar...</option>
+                <option>Referencia de un colega</option>
+                <option>LinkedIn</option>
+                <option>Evento o conferencia</option>
+                <option>Sitio web de LAA</option>
+                <option>Prensa / medios</option>
+                <option>Contacto directo del equipo LAA</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label">¿Trabajan con alguna firma internacional de referencia?</label>
+              <input type="text" name="firma_internacional" placeholder="Ej: Big Four, firmas de ingeniería globales...">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="form-footer">
+        <p class="footer-note">
+          La información es confidencial y se utiliza exclusivamente para evaluar la incorporación a la red de partners de LAA. Consultas: <a href="mailto:info@aeneaadvisors.com">info@aeneaadvisors.com</a>. Los campos con <span style="color:#b8953a;">*</span> son obligatorios.
+        </p>
+        <button type="submit" class="btn-submit">Enviar postulación →</button>
+      </div>
+
+    </form>
+
+    <!-- SUCCESS -->
+    <div class="success-view" id="successView">
+      <div class="success-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M5 12l4.5 4.5L19 7" stroke="#b8953a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="success-title">Postulación recibida</div>
+      <p class="success-text">Gracias por su interés en formar parte de la red de partners de Latin Aenea Advisors. Nuestro equipo revisará su postulación y se comunicará con usted a la brevedad.</p>
+      <div class="success-email">info@aeneaadvisors.com</div>
+    </div>
+  </div>
+
+</div><!-- /page-container -->
+
+<script>
+  // CUIT auto-format
+  var cuitInput = document.getElementById('cuitInput');
+  cuitInput.addEventListener('input', function() {
+    var raw = this.value.replace(/\D/g, '').slice(0, 11);
+    var fmt = raw;
+    if (raw.length > 2)  fmt = raw.slice(0, 2) + '-' + raw.slice(2);
+    if (raw.length > 10) fmt = raw.slice(0, 2) + '-' + raw.slice(2, 10) + '-' + raw.slice(10);
+    this.value = fmt;
+  });
+
+  // Radio active state
+  document.querySelectorAll('.radio-item input[type="radio"]').forEach(function(r) {
+    r.addEventListener('change', function() {
+      var group = this.closest('.radio-group');
+      group.querySelectorAll('.radio-item').forEach(function(i) { i.classList.remove('active'); });
+      this.closest('.radio-item').classList.add('active');
+    });
+  });
+
+  // Checkbox active state
+  document.querySelectorAll('.check-item input[type="checkbox"]').forEach(function(c) {
+    c.addEventListener('change', function() {
+      var item = this.closest('.check-item');
+      item.classList.toggle('active', this.checked);
+    });
+  });
+
+  // CAPEX conditional
+  var capexSelect = document.getElementById('capexSelect');
+  var capexExtra  = document.getElementById('capexExtra');
+  capexSelect.addEventListener('change', function() {
+    var show = this.value === 'si_actual' || this.value === 'si_pasado';
+    capexExtra.classList.toggle('visible', show);
+  });
+
+  // Progress bar
+  function updateProgress() {
+    var required = document.querySelectorAll('[required]');
+    var filled = 0;
+    required.forEach(function(el) {
+      if (el.value && el.value.trim() !== '') filled++;
+    });
+    var disciplinaChecked = document.querySelector('input[name="disciplina"]:checked');
+    if (disciplinaChecked) filled++;
+    var sectoresChecked = document.querySelectorAll('input[name="sector"]:checked');
+    if (sectoresChecked.length > 0) filled++;
+    var total = required.length + 2;
+    var pct = Math.round((filled / total) * 100);
+    document.getElementById('progressFill').style.width = Math.min(pct, 100) + '%';
+  }
+
+  document.querySelectorAll('input, select, textarea').forEach(function(el) {
+    el.addEventListener('input', updateProgress);
+    el.addEventListener('change', updateProgress);
+  });
+
+  // Validation & submit
+  document.getElementById('mainForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var valid = true;
+
+    // Required fields
+    document.querySelectorAll('[required]').forEach(function(el) {
+      var err = el.parentElement.querySelector('.error-msg');
+      if (!el.value || el.value.trim() === '') {
+        el.classList.add('error');
+        if (err) err.classList.add('visible');
+        valid = false;
+      } else {
+        el.classList.remove('error');
+        if (err) err.classList.remove('visible');
+      }
+    });
+
+    // Email format
+    var emailEl = document.querySelector('input[type="email"]');
+    if (emailEl && emailEl.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value)) {
+      emailEl.classList.add('error');
+      var emailErr = emailEl.parentElement.querySelector('.error-msg');
+      if (emailErr) emailErr.classList.add('visible');
+      valid = false;
+    }
+
+    // Disciplina
+    var disciplinaChecked = document.querySelector('input[name="disciplina"]:checked');
+    var disciplinaError   = document.getElementById('disciplinaError');
+    if (!disciplinaChecked) {
+      disciplinaError.classList.add('visible');
+      valid = false;
+    } else {
+      disciplinaError.classList.remove('visible');
+    }
+
+    // Sectores
+    var sectoresChecked = document.querySelectorAll('input[name="sector"]:checked');
+    var sectoresError   = document.getElementById('sectoresError');
+    if (sectoresChecked.length === 0) {
+      sectoresError.classList.add('visible');
+      valid = false;
+    } else {
+      sectoresError.classList.remove('visible');
+    }
+
+    if (!valid) {
+      var firstError = document.querySelector('.error, .error-msg.visible');
+      if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    // Success
+    document.getElementById('mainForm').style.display = 'none';
+    document.getElementById('successView').style.display = 'block';
+    document.getElementById('progressFill').style.width = '100%';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
